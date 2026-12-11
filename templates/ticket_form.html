@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | HelpDesk{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-header"><div><h2>Informações do chamado</h2><p>Preencha os dados da solicitação de suporte.</p></div></div>
+    <form method="post" class="ticket-form">
+        <input type="hidden" name="perfil" value="{{ profile }}">
+        <div class="field"><label for="titulo">Título</label><input id="titulo" name="titulo" type="text" value="{{ ticket.title if ticket else '' }}" placeholder="Ex.: Computador não inicia"></div>
+        <div class="field"><label for="descricao">Descrição</label><textarea id="descricao" name="descricao" rows="5" placeholder="Descreva o problema encontrado...">{{ ticket.description if ticket else '' }}</textarea></div>
+        <div class="field"><label for="email">E-mail do solicitante</label><input id="email" name="email" type="text" value="{{ ticket.email if ticket else '' }}" placeholder="nome@empresa.com.br"></div>
+        <div class="field"><label for="prioridade">Prioridade</label><select id="prioridade" name="prioridade">
+            {% for item in ["baixa", "normal", "alta"] %}<option value="{{ item }}" {% if ticket and ticket.priority == item %}selected{% elif not ticket and item == "normal" %}selected{% endif %}>{{ item|capitalize }}</option>{% endfor %}
+        </select></div>
+        <div class="form-actions"><a class="button secondary" href="{{ url_for('index', perfil=profile) }}">Cancelar</a><button class="button primary" type="submit">Salvar chamado</button></div>
+    </form>
+</section>
+{% endblock %}

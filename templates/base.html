@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}HelpDesk | TechSolutions{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="brand-mark">TS</span><div><strong>TechSolutions</strong><small>Central de Serviços de TI</small></div></div>
+    <nav><a href="{{ url_for('index', perfil=profile) }}">Chamados</a><a class="nav-button" href="{{ url_for('create_ticket', perfil=profile) }}">+ Novo chamado</a></nav>
+</header>
+<main class="container">
+    <div class="page-heading">
+        <div><p class="eyebrow">PORTAL INTERNO</p><h1>{% block heading %}Central de chamados{% endblock %}</h1></div>
+        <form class="profile-switch" method="get" action="{{ request.path }}">
+            {% if request.view_args and request.view_args.get('ticket_id') %}<input type="hidden" name="ticket_id" value="{{ request.view_args.get('ticket_id') }}">{% endif %}
+            <label for="perfil">Perfil em uso</label>
+            <select id="perfil" name="perfil" onchange="this.form.submit()">
+                {% for item in profiles %}<option value="{{ item }}" {% if profile == item %}selected{% endif %}>{{ item|capitalize }}</option>{% endfor %}
+            </select>
+        </form>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>TechSolutions · Sistema interno de suporte técnico</footer>
+</body>
+</html>

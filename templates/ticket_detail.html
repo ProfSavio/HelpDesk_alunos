@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Chamado #{{ ticket.id }} | HelpDesk{% endblock %}
+{% block heading %}Detalhes do chamado{% endblock %}
+{% block content %}
+<section class="panel detail-panel">
+    <div class="detail-top"><div><span class="muted">CHAMADO #{{ ticket.id }}</span><h2>{{ ticket.title }}</h2></div><span class="status {{ ticket.status|replace(' ', '-') }}">{{ ticket.status|capitalize }}</span></div>
+    <div class="detail-grid">
+        <div><span class="detail-label">Solicitante</span><strong>{{ ticket.email }}</strong></div>
+        <div><span class="detail-label">Prioridade</span><strong><span class="priority {{ ticket.priority }}">{{ ticket.priority|capitalize }}</span></strong></div>
+        <div class="description"><span class="detail-label">Descrição</span><p>{{ ticket.description }}</p></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="detail-actions">
+        <a class="button secondary" href="{{ url_for('edit_ticket', ticket_id=ticket.id, perfil=profile) }}">Editar dados</a>
+        <form method="post" action="{{ url_for('delete_ticket', ticket_id=ticket.id) }}" onsubmit="return confirm('Deseja realmente excluir este chamado?')"><input type="hidden" name="perfil" value="{{ profile }}"><button class="button danger" type="submit">Excluir</button></form>
+    </div>
+    <div class="status-box"><div><h3>Atualizar situação</h3><p>Selecione a nova situação do chamado.</p></div>
+        <form method="post" action="{{ url_for('change_status', ticket_id=ticket.id) }}" class="status-form">
+            <input type="hidden" name="perfil" value="{{ profile }}">
+            <select name="situacao"><option value="aberto" {% if ticket.status == "aberto" %}selected{% endif %}>Aberto</option><option value="em atendimento" {% if ticket.status == "em atendimento" %}selected{% endif %}>Em atendimento</option><option value="resolvido" {% if ticket.status == "resolvido" %}selected{% endif %}>Resolvido</option></select>
+            <button class="button primary" type="submit">Atualizar</button>
+        </form>
+        <small>Perfil utilizado: {{ profile|capitalize }}</small>
+    </div>
+</section>
+{% endblock %}
